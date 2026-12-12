@@ -1,169 +1,187 @@
-import java.util.ArrayList;
-import java.util.List;
+
 import java.util.Scanner;
 
-
 public class Week_15_Activity_2_OOP {
+
+    public static Scanner sc = new Scanner(System.in);
+
     public static void main(String[] args) {
-        Scanner scanner = new Scanner(System.in);
+
         while (true) {
+
             System.out.println("\n==========================================");
-            System.out.println("   WEEK 15 - ACTIVITY 2: OOP PROGRAMS");
+            System.out.println("       WEEK 15 - ACTIVITY 2: OOP");
             System.out.println("==========================================");
-            System.out.println(" 1. Animal Sound Simulator (AnimalDemo)");
-            System.out.println(" 2. Area Calculator (ShapeDemo)");
-            System.out.println(" 3. Employee Pay Calculator (EmployeeDemo)");
-            System.out.println(" 4. Delivery Fee Calculator (DeliveryDemo)");
-            System.out.println(" 5. Student Grade Calculator (StudentDemo)");
-            System.out.println(" 6. Vehicle Rental Billing System (RentalDemo)");
-            System.out.println(" 7. Bank Account Withdrawal Simulator (BankDemo)");
-            System.out.println(" 8. Library Late Fee System (LibraryDemo)");
-            System.out.println(" 9. Online Store Checkout System (CheckoutDemo)");
-            System.out.println("10. Campus Utility Billing System (UtilityBillingDemo)");
+            System.out.println("1. Animal Sound Simulator");
+            System.out.println("2. Area Calculator");
+            System.out.println("3. Employee Pay Calculator");
+            System.out.println("4. Delivery Fee Calculator");
+            System.out.println("5. Student Grade Calculator");
+            System.out.println("6. Vehicle Rental Billing System");
+            System.out.println("7. Bank Account Withdrawal Simulator");
+            System.out.println("8. Library Late Fee System");
+            System.out.println("9. Online Store Checkout System");
+            System.out.println("10. Campus Utility Billing System");
             System.out.println("11. Run ALL 10 Programs");
-            System.out.println(" 0. Exit");
-            System.out.print("Select a program (0-11): ");
+            System.out.println("0. Exit");
+            System.out.print("Select a program: ");
 
-
-            if (!scanner.hasNextInt()) {
-                scanner.next();
-                System.out.println("Invalid input. Please enter a number.");
-                continue;
-            }
-
-
-            int choice = scanner.nextInt();
-            System.out.println();
-
+            int choice = sc.nextInt();
 
             switch (choice) {
-                case 1 -> AnimalDemo.main(new String[]{});
-                case 2 -> ShapeDemo.main(new String[]{});
-                case 3 -> EmployeeDemo.main(new String[]{});
-                case 4 -> DeliveryDemo.main(new String[]{});
-                case 5 -> StudentDemo.main(new String[]{});
-                case 6 -> RentalDemo.main(new String[]{});
-                case 7 -> BankDemo.main(new String[]{});
-                case 8 -> LibraryDemo.main(new String[]{});
-                case 9 -> CheckoutDemo.main(new String[]{});
-                case 10 -> UtilityBillingDemo.main(new String[]{});
-                case 11 -> {
-                    AnimalDemo.main(new String[]{});
-                    System.out.println();
-                    ShapeDemo.main(new String[]{});
-                    System.out.println();
-                    EmployeeDemo.main(new String[]{});
-                    System.out.println();
-                    DeliveryDemo.main(new String[]{});
-                    System.out.println();
-                    StudentDemo.main(new String[]{});
-                    System.out.println();
-                    RentalDemo.main(new String[]{});
-                    System.out.println();
-                    BankDemo.main(new String[]{});
-                    System.out.println();
-                    LibraryDemo.main(new String[]{});
-                    System.out.println();
-                    CheckoutDemo.main(new String[]{});
-                    System.out.println();
-                    UtilityBillingDemo.main(new String[]{});
-                }
-                case 0 -> {
-                    System.out.println("Exiting...");
-                    scanner.close();
+
+                case 1:
+                    AnimalDemo.main(args);
+                    break;
+
+                case 2:
+                    ShapeDemo.main(args);
+                    break;
+
+                case 3:
+                    EmployeeDemo.main(args);
+                    break;
+
+                case 4:
+                    DeliveryDemo.main(args);
+                    break;
+
+                case 5:
+                    StudentDemo.main(args);
+                    break;
+
+                case 6:
+                    RentalDemo.main(args);
+                    break;
+
+                case 7:
+                    BankDemo.main(args);
+                    break;
+
+                case 8:
+                    LibraryDemo.main(args);
+                    break;
+
+                case 9:
+                    CheckoutDemo.main(args);
+                    break;
+
+                case 10:
+                    UtilityBillingDemo.main(args);
+                    break;
+
+                case 11:
+                    AnimalDemo.main(args);
+                    ShapeDemo.main(args);
+                    EmployeeDemo.main(args);
+                    DeliveryDemo.main(args);
+                    StudentDemo.main(args);
+                    RentalDemo.main(args);
+                    BankDemo.main(args);
+                    LibraryDemo.main(args);
+                    CheckoutDemo.main(args);
+                    UtilityBillingDemo.main(args);
+                    break;
+
+                case 0:
+                    System.out.println("Thank you! Exiting program.");
+                    sc.close();
                     return;
-                }
-                default -> System.out.println("Invalid choice. Select between 0 and 11.");
+
+                default:
+                    System.out.println("Invalid choice.");
             }
         }
     }
 }
 
+// ==================================================
+// PROGRAM 1: ANIMAL SOUND SIMULATOR
+// ==================================================
 
-// ----------------------------------------------------------------------------
-// Program 1: Animal Sound Simulator
-// ----------------------------------------------------------------------------
 abstract class Animal {
-    private String name;
 
+    private String name;
 
     public Animal(String name) {
         this.name = name;
     }
 
-
     public String getName() {
         return name;
     }
 
-
     public abstract String makeSound();
 }
 
-
 class Dog extends Animal {
+
     public Dog(String name) {
         super(name);
     }
 
-
-    @Override
     public String makeSound() {
         return "Bark";
     }
 }
 
-
 class Cat extends Animal {
+
     public Cat(String name) {
         super(name);
     }
 
-
-    @Override
     public String makeSound() {
         return "Meow";
     }
 }
 
-
 class AnimalDemo {
+
     public static void main(String[] args) {
-        Animal bruno = new Dog("Bruno");
-        Animal luna = new Cat("Luna");
 
+        Scanner sc = Week_15_Activity_2_OOP.sc;
 
-        System.out.println(bruno.getName() + ": " + bruno.makeSound());
-        System.out.println(luna.getName() + ": " + luna.makeSound());
+        System.out.println("\n--- ANIMAL SOUND SIMULATOR ---");
+
+        System.out.print("Enter dog name: ");
+        String dogName = sc.next();
+
+        System.out.print("Enter cat name: ");
+        String catName = sc.next();
+
+        Animal dog = new Dog(dogName);
+        Animal cat = new Cat(catName);
+
+        System.out.println("\nRESULT:");
+        System.out.println(dog.getName() + ": " + dog.makeSound());
+        System.out.println(cat.getName() + ": " + cat.makeSound());
     }
 }
 
+// ==================================================
+// PROGRAM 2: AREA CALCULATOR
+// ==================================================
 
-// ----------------------------------------------------------------------------
-// Program 2: Area Calculator
-// ----------------------------------------------------------------------------
 abstract class Shape {
-    private String name;
 
+    private String name;
 
     public Shape(String name) {
         this.name = name;
     }
 
-
     public String getName() {
         return name;
     }
 
-
     public abstract double calculateArea();
 }
 
-
 class Rectangle extends Shape {
+
     private double length;
     private double width;
-
 
     public Rectangle(double length, double width) {
         super("Rectangle");
@@ -171,986 +189,1060 @@ class Rectangle extends Shape {
         this.width = width;
     }
 
-
-    public double getLength() {
-        return length;
-    }
-
-
-    public double getWidth() {
-        return width;
-    }
-
-
-    @Override
     public double calculateArea() {
         return length * width;
     }
 }
 
-
 class Circle extends Shape {
-    private double radius;
 
+    private double radius;
 
     public Circle(double radius) {
         super("Circle");
         this.radius = radius;
     }
 
-
-    public double getRadius() {
-        return radius;
-    }
-
-
-    @Override
     public double calculateArea() {
         return Math.PI * radius * radius;
     }
 }
 
-
 class ShapeDemo {
+
     public static void main(String[] args) {
-        Shape rect = new Rectangle(5, 4);
-        Shape circle = new Circle(3);
 
+        Scanner sc = Week_15_Activity_2_OOP.sc;
 
-        Rectangle r = (Rectangle) rect;
-        Circle c = (Circle) circle;
+        System.out.println("\n--- AREA CALCULATOR ---");
 
+        System.out.print("Enter rectangle length: ");
+        double length = sc.nextDouble();
 
-        System.out.printf("%s (%.0f x %.0f): %.2f%n",
-                rect.getName(), r.getLength(), r.getWidth(), rect.calculateArea());
-        System.out.printf("%s (radius %.0f): %.2f%n",
-                circle.getName(), c.getRadius(), circle.calculateArea());
+        System.out.print("Enter rectangle width: ");
+        double width = sc.nextDouble();
+
+        System.out.print("Enter circle radius: ");
+        double radius = sc.nextDouble();
+
+        Shape rectangle = new Rectangle(length, width);
+        Shape circle = new Circle(radius);
+
+        System.out.println("\nRESULT:");
+
+        System.out.printf("Rectangle Area: %.2f%n",
+                rectangle.calculateArea());
+
+        System.out.printf("Circle Area: %.2f%n",
+                circle.calculateArea());
     }
 }
 
+// ==================================================
+// PROGRAM 3: EMPLOYEE PAY CALCULATOR
+// ==================================================
 
-// ----------------------------------------------------------------------------
-// Program 3: Employee Pay Calculator
-// ----------------------------------------------------------------------------
 abstract class Employee {
+
     private String employeeId;
     private String name;
-
 
     public Employee(String employeeId, String name) {
         this.employeeId = employeeId;
         this.name = name;
     }
 
-
     public String getEmployeeId() {
         return employeeId;
     }
-
 
     public String getName() {
         return name;
     }
 
-
     public abstract double calculatePay();
 }
 
-
 class SalariedEmployee extends Employee {
+
     private double fixedPay;
 
-
-    public SalariedEmployee(String employeeId, String name, double fixedPay) {
-        super(employeeId, name);
+    public SalariedEmployee(String id, String name, double fixedPay) {
+        super(id, name);
         this.fixedPay = fixedPay;
     }
 
-
-    @Override
     public double calculatePay() {
         return fixedPay;
     }
 }
 
-
 class HourlyEmployee extends Employee {
+
     private double hoursWorked;
     private double hourlyRate;
 
-
-    public HourlyEmployee(String employeeId, String name, double hoursWorked, double hourlyRate) {
-        super(employeeId, name);
+    public HourlyEmployee(String id, String name,
+                          double hoursWorked, double hourlyRate) {
+        super(id, name);
         this.hoursWorked = hoursWorked;
         this.hourlyRate = hourlyRate;
     }
 
-
-    public double getHoursWorked() {
-        return hoursWorked;
-    }
-
-
-    public double getHourlyRate() {
-        return hourlyRate;
-    }
-
-
-    @Override
     public double calculatePay() {
         return hoursWorked * hourlyRate;
     }
 }
 
-
 class EmployeeDemo {
+
     public static void main(String[] args) {
-        Employee emp1 = new SalariedEmployee("E101", "Ana", 15000.00);
-        Employee emp2 = new HourlyEmployee("E102", "Ben", 20, 200.00);
 
+        Scanner sc = Week_15_Activity_2_OOP.sc;
 
-        System.out.printf("%s | %s | PHP %,.2f%n",
-                emp1.getEmployeeId(), emp1.getName(), emp1.calculatePay());
+        System.out.println("\n--- EMPLOYEE PAY CALCULATOR ---");
 
+        System.out.print("Enter employee ID: ");
+        String id = sc.next();
 
-        HourlyEmployee hourly = (HourlyEmployee) emp2;
-        System.out.printf("%s | %s | PHP %,.2f (%.0f hours at PHP %.0f per hour)%n",
-                emp2.getEmployeeId(), emp2.getName(), emp2.calculatePay(),
-                hourly.getHoursWorked(), hourly.getHourlyRate());
+        System.out.print("Enter employee name: ");
+        String name = sc.next();
+
+        System.out.println("\n1. Salaried Employee");
+        System.out.println("2. Hourly Employee");
+        System.out.print("Choose employee type: ");
+        int choice = sc.nextInt();
+
+        Employee emp;
+
+        if (choice == 1) {
+
+            System.out.print("Enter fixed salary: ");
+            double salary = sc.nextDouble();
+
+            emp = new SalariedEmployee(id, name, salary);
+
+        } else if (choice == 2) {
+
+            System.out.print("Enter hours worked: ");
+            double hours = sc.nextDouble();
+
+            System.out.print("Enter hourly rate: ");
+            double rate = sc.nextDouble();
+
+            emp = new HourlyEmployee(id, name, hours, rate);
+
+        } else {
+            System.out.println("Invalid employee type.");
+            return;
+        }
+
+        System.out.println("\nRESULT:");
+        System.out.println("Employee ID: " + emp.getEmployeeId());
+        System.out.println("Employee Name: " + emp.getName());
+
+        System.out.printf("Total Pay: PHP %,.2f%n",
+                emp.calculatePay());
     }
 }
 
+// ==================================================
+// PROGRAM 4: DELIVERY FEE CALCULATOR
+// ==================================================
 
-// ----------------------------------------------------------------------------
-// Program 4: Delivery Fee Calculator
-// ----------------------------------------------------------------------------
 abstract class Delivery {
-    private String trackingNumber;
 
+    private String trackingNumber;
 
     public Delivery(String trackingNumber) {
         this.trackingNumber = trackingNumber;
     }
 
-
     public String getTrackingNumber() {
         return trackingNumber;
     }
 
-
     public abstract double calculateFee();
 }
 
-
 class StandardDelivery extends Delivery {
+
     private double baseFee;
 
-
-    public StandardDelivery(String trackingNumber, double baseFee) {
-        super(trackingNumber);
+    public StandardDelivery(String tracking, double baseFee) {
+        super(tracking);
         this.baseFee = baseFee;
     }
 
-
-    @Override
     public double calculateFee() {
         return baseFee;
     }
 }
 
-
 class ExpressDelivery extends Delivery {
+
     private double baseFee;
     private double expressSurcharge;
 
-
-    public ExpressDelivery(String trackingNumber, double baseFee, double expressSurcharge) {
-        super(trackingNumber);
+    public ExpressDelivery(String tracking, double baseFee,
+                           double surcharge) {
+        super(tracking);
         this.baseFee = baseFee;
-        this.expressSurcharge = expressSurcharge;
+        this.expressSurcharge = surcharge;
     }
 
-
-    public double getBaseFee() {
-        return baseFee;
-    }
-
-
-    public double getExpressSurcharge() {
-        return expressSurcharge;
-    }
-
-
-    @Override
     public double calculateFee() {
         return baseFee + expressSurcharge;
     }
 }
 
-
 class DeliveryDemo {
+
     public static void main(String[] args) {
-        Delivery d1 = new StandardDelivery("D101", 80.00);
-        Delivery d2 = new ExpressDelivery("D102", 80.00, 50.00);
 
+        Scanner sc = Week_15_Activity_2_OOP.sc;
 
-        System.out.printf("%s | Standard | PHP %.2f%n",
-                d1.getTrackingNumber(), d1.calculateFee());
+        System.out.println("\n--- DELIVERY FEE CALCULATOR ---");
 
+        System.out.print("Enter tracking number: ");
+        String tracking = sc.next();
 
-        ExpressDelivery exp = (ExpressDelivery) d2;
-        System.out.printf("%s | Express | PHP %.2f (PHP %.0f base fee plus PHP %.0f surcharge)%n",
-                d2.getTrackingNumber(), d2.calculateFee(),
-                exp.getBaseFee(), exp.getExpressSurcharge());
+        System.out.print("Enter base delivery fee: ");
+        double fee = sc.nextDouble();
+
+        System.out.println("\n1. Standard Delivery");
+        System.out.println("2. Express Delivery");
+        System.out.print("Choose delivery type: ");
+        int choice = sc.nextInt();
+
+        Delivery delivery;
+
+        if (choice == 1) {
+
+            delivery = new StandardDelivery(tracking, fee);
+
+        } else if (choice == 2) {
+
+            System.out.print("Enter express surcharge: ");
+            double surcharge = sc.nextDouble();
+
+            delivery = new ExpressDelivery(
+                    tracking, fee, surcharge);
+
+        } else {
+            System.out.println("Invalid delivery type.");
+            return;
+        }
+
+        System.out.println("\nRESULT:");
+        System.out.println("Tracking Number: "
+                + delivery.getTrackingNumber());
+
+        System.out.printf("Total Delivery Fee: PHP %.2f%n",
+                delivery.calculateFee());
     }
 }
 
+// ==================================================
+// PROGRAM 5: STUDENT GRADE CALCULATOR
+// ==================================================
 
-// ----------------------------------------------------------------------------
-// Program 5: Student Grade Calculator
-// ----------------------------------------------------------------------------
 abstract class Student {
+
     private String studentId;
     private String name;
 
-
-    public Student(String studentId, String name) {
-        this.studentId = studentId;
+    public Student(String id, String name) {
+        this.studentId = id;
         this.name = name;
     }
-
 
     public String getStudentId() {
         return studentId;
     }
 
-
     public String getName() {
         return name;
     }
 
-
     public abstract double calculateGrade();
 }
 
-
 class LectureStudent extends Student {
+
     private double quizScore;
     private double examScore;
 
-
-    public LectureStudent(String studentId, String name, double quizScore, double examScore) {
-        super(studentId, name);
-        this.quizScore = quizScore;
-        this.examScore = examScore;
+    public LectureStudent(String id, String name,
+                          double quiz, double exam) {
+        super(id, name);
+        quizScore = quiz;
+        examScore = exam;
     }
 
-
-    public double getQuizScore() {
-        return quizScore;
-    }
-
-
-    public double getExamScore() {
-        return examScore;
-    }
-
-
-    @Override
     public double calculateGrade() {
         return (quizScore * 0.40) + (examScore * 0.60);
     }
 }
 
-
 class LabStudent extends Student {
+
     private double activityScore;
     private double practicalScore;
 
-
-    public LabStudent(String studentId, String name, double activityScore, double practicalScore) {
-        super(studentId, name);
-        this.activityScore = activityScore;
-        this.practicalScore = practicalScore;
+    public LabStudent(String id, String name,
+                      double activity, double practical) {
+        super(id, name);
+        activityScore = activity;
+        practicalScore = practical;
     }
 
-
-    public double getActivityScore() {
-        return activityScore;
-    }
-
-
-    public double getPracticalScore() {
-        return practicalScore;
-    }
-
-
-    @Override
     public double calculateGrade() {
         return (activityScore * 0.50) + (practicalScore * 0.50);
     }
 }
 
-
 class StudentDemo {
+
     public static void main(String[] args) {
-        Student s1 = new LectureStudent("S101", "Mia", 80, 90);
-        Student s2 = new LabStudent("S102", "Leo", 85, 95);
 
+        Scanner sc = Week_15_Activity_2_OOP.sc;
 
-        LectureStudent lec = (LectureStudent) s1;
-        LabStudent lab = (LabStudent) s2;
+        System.out.println("\n--- STUDENT GRADE CALCULATOR ---");
 
+        System.out.print("Enter student ID: ");
+        String id = sc.next();
 
-        System.out.printf("%s | %s | %.2f (quiz %.0f, exam %.0f)%n",
-                s1.getStudentId(), s1.getName(), s1.calculateGrade(),
-                lec.getQuizScore(), lec.getExamScore());
+        System.out.print("Enter student name: ");
+        String name = sc.next();
 
+        System.out.println("\n1. Lecture Student");
+        System.out.println("2. Laboratory Student");
+        System.out.print("Choose student type: ");
+        int choice = sc.nextInt();
 
-        System.out.printf("%s | %s | %.2f (activity %.0f, practical %.0f)%n",
-                s2.getStudentId(), s2.getName(), s2.calculateGrade(),
-                lab.getActivityScore(), lab.getPracticalScore());
+        Student student;
+
+        if (choice == 1) {
+
+            System.out.print("Enter quiz score: ");
+            double quiz = sc.nextDouble();
+
+            System.out.print("Enter exam score: ");
+            double exam = sc.nextDouble();
+
+            student = new LectureStudent(id, name, quiz, exam);
+
+        } else if (choice == 2) {
+
+            System.out.print("Enter activity score: ");
+            double activity = sc.nextDouble();
+
+            System.out.print("Enter practical score: ");
+            double practical = sc.nextDouble();
+
+            student = new LabStudent(
+                    id, name, activity, practical);
+
+        } else {
+            System.out.println("Invalid student type.");
+            return;
+        }
+
+        System.out.println("\nRESULT:");
+        System.out.println("Student ID: " + student.getStudentId());
+        System.out.println("Student Name: " + student.getName());
+
+        System.out.printf("Final Grade: %.2f%n",
+                student.calculateGrade());
     }
 }
 
+// ==================================================
+// PROGRAM 6: VEHICLE RENTAL BILLING SYSTEM
+// ==================================================
 
-// ----------------------------------------------------------------------------
-// Program 6: Vehicle Rental Billing System
-// ----------------------------------------------------------------------------
 abstract class RentalVehicle {
+
     private String plateNumber;
     private int rentalDays;
 
-
     public RentalVehicle(String plateNumber, int rentalDays) {
+
         if (rentalDays < 1) {
-            throw new IllegalArgumentException("Rental period must be at least 1 day.");
+            throw new IllegalArgumentException(
+                    "Rental days must be at least 1.");
         }
+
         this.plateNumber = plateNumber;
         this.rentalDays = rentalDays;
     }
-
 
     public String getPlateNumber() {
         return plateNumber;
     }
 
-
     public int getRentalDays() {
         return rentalDays;
     }
 
-
     public abstract double calculateRentalCost();
 }
 
-
 class Car extends RentalVehicle {
-    private static final double DAILY_RATE = 1500.00;
 
-
-    public Car(String plateNumber, int rentalDays) {
-        super(plateNumber, rentalDays);
+    public Car(String plate, int days) {
+        super(plate, days);
     }
 
-
-    @Override
     public double calculateRentalCost() {
-        return DAILY_RATE * getRentalDays();
+        return 1500 * getRentalDays();
     }
 }
 
-
 class Motorcycle extends RentalVehicle {
-    private static final double DAILY_RATE = 600.00;
-    private static final double DISCOUNT_RATE = 0.10;
 
-
-    public Motorcycle(String plateNumber, int rentalDays) {
-        super(plateNumber, rentalDays);
+    public Motorcycle(String plate, int days) {
+        super(plate, days);
     }
 
-
-    @Override
     public double calculateRentalCost() {
-        double total = DAILY_RATE * getRentalDays();
+
+        double total = 600 * getRentalDays();
+
         if (getRentalDays() >= 3) {
-            total *= (1.0 - DISCOUNT_RATE);
+            total = total * 0.90;
         }
+
         return total;
     }
 }
 
-
 class Van extends RentalVehicle {
-    private static final double DAILY_RATE = 2000.00;
-    private static final double CLEANING_FEE = 500.00;
 
-
-    public Van(String plateNumber, int rentalDays) {
-        super(plateNumber, rentalDays);
+    public Van(String plate, int days) {
+        super(plate, days);
     }
 
-
-    @Override
     public double calculateRentalCost() {
-        return (DAILY_RATE * getRentalDays()) + CLEANING_FEE;
+        return (2000 * getRentalDays()) + 500;
     }
 }
-
 
 class RentalDemo {
+
     public static void main(String[] args) {
-        RentalVehicle[] fleet = {
-            new Car("ABC-1234", 3),
-            new Motorcycle("XYZ-5678", 3),
-            new Van("VAN-9012", 3)
-        };
 
+        Scanner sc = Week_15_Activity_2_OOP.sc;
 
-        double combinedTotal = 0.0;
-        System.out.print("Three days each: ");
-        for (int i = 0; i < fleet.length; i++) {
-            double cost = fleet[i].calculateRentalCost();
-            combinedTotal += cost;
-            System.out.printf("%s PHP %,.2f", fleet[i].getClass().getSimpleName(), cost);
-            if (i < fleet.length - 1) {
-                System.out.print(" | ");
-            }
+        System.out.println("\n--- VEHICLE RENTAL BILLING ---");
+
+        System.out.print("Enter plate number: ");
+        String plate = sc.next();
+
+        System.out.print("Enter rental days: ");
+        int days = sc.nextInt();
+
+        System.out.println("\n1. Car");
+        System.out.println("2. Motorcycle");
+        System.out.println("3. Van");
+        System.out.print("Choose vehicle: ");
+        int choice = sc.nextInt();
+
+        RentalVehicle vehicle;
+
+        if (choice == 1) {
+
+            vehicle = new Car(plate, days);
+
+        } else if (choice == 2) {
+
+            vehicle = new Motorcycle(plate, days);
+
+        } else if (choice == 3) {
+
+            vehicle = new Van(plate, days);
+
+        } else {
+            System.out.println("Invalid vehicle type.");
+            return;
         }
-        System.out.printf("%nCombined total: PHP %,.2f%n", combinedTotal);
+
+        System.out.println("\nRESULT:");
+        System.out.println("Plate Number: " + vehicle.getPlateNumber());
+        System.out.println("Rental Days: " + vehicle.getRentalDays());
+
+        System.out.printf("Total Rental Cost: PHP %,.2f%n",
+                vehicle.calculateRentalCost());
     }
 }
 
+// ==================================================
+// PROGRAM 7: BANK ACCOUNT WITHDRAWAL SIMULATOR
+// ==================================================
 
-// ----------------------------------------------------------------------------
-// Program 7: Bank Account Withdrawal Simulator
-// ----------------------------------------------------------------------------
 abstract class BankAccount {
+
     private String accountNumber;
     private double balance;
 
+    public BankAccount(String accountNumber, double balance) {
 
-    public BankAccount(String accountNumber, double openingBalance) {
-        if (openingBalance < 0) {
-            throw new IllegalArgumentException("Opening balance cannot be negative.");
+        if (balance < 0) {
+            throw new IllegalArgumentException(
+                    "Balance cannot be negative.");
         }
-        this.accountNumber = accountNumber;
-        this.balance = openingBalance;
-    }
 
+        this.accountNumber = accountNumber;
+        this.balance = balance;
+    }
 
     public String getAccountNumber() {
         return accountNumber;
     }
-
 
     public double getBalance() {
         return balance;
     }
 
-
-    public void deposit(double amount) {
-        if (amount <= 0) {
-            throw new IllegalArgumentException("Deposit amount must be positive.");
-        }
-        balance += amount;
-    }
-
-
     protected boolean debit(double amount) {
+
         if (amount <= 0 || amount > balance) {
             return false;
         }
-        balance -= amount;
+
+        balance = balance - amount;
         return true;
     }
-
 
     public abstract boolean withdraw(double amount);
 }
 
-
 class SavingsAccount extends BankAccount {
-    private static final double MINIMUM_MAINTAINING_BALANCE = 500.00;
 
-
-    public SavingsAccount(String accountNumber, double openingBalance) {
-        super(accountNumber, openingBalance);
+    public SavingsAccount(String account, double balance) {
+        super(account, balance);
     }
 
-
-    @Override
     public boolean withdraw(double amount) {
-        if (amount <= 0 || (getBalance() - amount) < MINIMUM_MAINTAINING_BALANCE) {
+
+        if (amount <= 0 ||
+                getBalance() - amount < 500) {
             return false;
         }
+
         return debit(amount);
     }
 }
 
-
 class CheckingAccount extends BankAccount {
-    private static final double TRANSACTION_FEE = 20.00;
 
-
-    public CheckingAccount(String accountNumber, double openingBalance) {
-        super(accountNumber, openingBalance);
+    public CheckingAccount(String account, double balance) {
+        super(account, balance);
     }
 
-
-    @Override
     public boolean withdraw(double amount) {
+
         if (amount <= 0) {
             return false;
         }
-        double totalDeduction = amount + TRANSACTION_FEE;
-        return debit(totalDeduction);
+
+        return debit(amount + 20);
     }
 }
-
 
 class BankDemo {
+
     public static void main(String[] args) {
-        BankAccount[] accounts = {
-            new SavingsAccount("SA-001", 1000.00),
-            new CheckingAccount("CA-001", 1000.00)
-        };
 
+        Scanner sc = Week_15_Activity_2_OOP.sc;
 
-        for (BankAccount acc : accounts) {
-            String label = acc instanceof SavingsAccount ? "Savings" : "Checking";
+        System.out.println("\n--- BANK WITHDRAWAL SIMULATOR ---");
 
+        System.out.print("Enter account number: ");
+        String account = sc.next();
 
-            boolean firstOk = acc.withdraw(400.00);
-            double afterFirst = acc.getBalance();
+        System.out.print("Enter opening balance: ");
+        double balance = sc.nextDouble();
 
+        System.out.println("\n1. Savings Account");
+        System.out.println("2. Checking Account");
+        System.out.print("Choose account type: ");
+        int choice = sc.nextInt();
 
-            boolean secondOk = acc.withdraw(200.00);
-            double afterSecond = acc.getBalance();
+        BankAccount bank;
 
+        if (choice == 1) {
 
-            System.out.printf("%s: PHP %,.2f after the first attempt%s | PHP %,.2f after the second%s%n",
-                    label,
-                    afterFirst, firstOk ? "" : " (rejected)",
-                    afterSecond, secondOk ? "" : " (rejected)");
+            bank = new SavingsAccount(account, balance);
+
+        } else if (choice == 2) {
+
+            bank = new CheckingAccount(account, balance);
+
+        } else {
+            System.out.println("Invalid account type.");
+            return;
         }
+
+        System.out.print("Enter withdrawal amount: ");
+        double amount = sc.nextDouble();
+
+        boolean success = bank.withdraw(amount);
+
+        System.out.println("\nRESULT:");
+        System.out.println("Account Number: " + bank.getAccountNumber());
+
+        if (success) {
+            System.out.println("Withdrawal successful!");
+        } else {
+            System.out.println("Withdrawal rejected!");
+        }
+
+        System.out.printf("Remaining Balance: PHP %,.2f%n",
+                bank.getBalance());
     }
 }
 
+// ==================================================
+// PROGRAM 8: LIBRARY LATE FEE SYSTEM
+// ==================================================
 
-// ----------------------------------------------------------------------------
-// Program 8: Library Late Fee System
-// ----------------------------------------------------------------------------
 abstract class LibraryItem {
+
     private String itemId;
     private String title;
     private int daysOverdue;
 
+    public LibraryItem(String id, String title, int days) {
 
-    public LibraryItem(String itemId, String title, int daysOverdue) {
-        this.itemId = itemId;
+        if (days < 0) {
+            throw new IllegalArgumentException(
+                    "Days overdue cannot be negative.");
+        }
+
+        this.itemId = id;
         this.title = title;
-        setDaysOverdue(daysOverdue);
+        this.daysOverdue = days;
     }
-
 
     public String getItemId() {
         return itemId;
     }
 
-
     public String getTitle() {
         return title;
     }
-
 
     public int getDaysOverdue() {
         return daysOverdue;
     }
 
-
-    public void setDaysOverdue(int daysOverdue) {
-        if (daysOverdue < 0) {
-            throw new IllegalArgumentException("Days overdue cannot be negative.");
-        }
-        this.daysOverdue = daysOverdue;
-    }
-
-
     public abstract double calculateLateFee();
 }
 
-
 class Book extends LibraryItem {
-    private static final double RATE_PER_DAY = 5.00;
 
-
-    public Book(String itemId, String title, int daysOverdue) {
-        super(itemId, title, daysOverdue);
+    public Book(String id, String title, int days) {
+        super(id, title, days);
     }
 
-
-    @Override
     public double calculateLateFee() {
-        return getDaysOverdue() * RATE_PER_DAY;
+        return getDaysOverdue() * 5;
     }
 }
-
 
 class Magazine extends LibraryItem {
-    private static final double RATE_PER_DAY = 3.00;
-    private static final double MAX_FEE = 30.00;
 
-
-    public Magazine(String itemId, String title, int daysOverdue) {
-        super(itemId, title, daysOverdue);
+    public Magazine(String id, String title, int days) {
+        super(id, title, days);
     }
 
-
-    @Override
     public double calculateLateFee() {
-        return Math.min(getDaysOverdue() * RATE_PER_DAY, MAX_FEE);
+
+        double fee = getDaysOverdue() * 3;
+
+        if (fee > 30) {
+            fee = 30;
+        }
+
+        return fee;
     }
 }
-
 
 class DVD extends LibraryItem {
-    private static final double RATE_PER_DAY = 10.00;
 
-
-    public DVD(String itemId, String title, int daysOverdue) {
-        super(itemId, title, daysOverdue);
+    public DVD(String id, String title, int days) {
+        super(id, title, days);
     }
 
-
-    @Override
     public double calculateLateFee() {
-        return getDaysOverdue() * RATE_PER_DAY;
+        return getDaysOverdue() * 10;
     }
 }
-
 
 class LibraryDemo {
+
     public static void main(String[] args) {
-        List<LibraryItem> items = new ArrayList<>();
-        items.add(new Book("B01", "Clean Code", 4));
-        items.add(new Magazine("M01", "Tech Monthly", 12));
-        items.add(new DVD("D01", "Inception", 0));
 
+        Scanner sc = Week_15_Activity_2_OOP.sc;
 
-        double totalFees = 0.0;
-        int itemsWithFee = 0;
+        System.out.println("\n--- LIBRARY LATE FEE SYSTEM ---");
 
+        System.out.print("Enter item ID: ");
+        String id = sc.next();
 
-        for (int i = 0; i < items.size(); i++) {
-            LibraryItem item = items.get(i);
-            double fee = item.calculateLateFee();
-            totalFees += fee;
-            if (fee > 0) {
-                itemsWithFee++;
-            }
+        System.out.print("Enter item title: ");
+        String title = sc.next();
 
+        System.out.print("Enter days overdue: ");
+        int days = sc.nextInt();
 
-            System.out.printf("%s (%d days): PHP %.2f",
-                    item.getClass().getSimpleName(), item.getDaysOverdue(), fee);
-            if (i < items.size() - 1) {
-                System.out.print(" | ");
-            }
+        System.out.println("\n1. Book");
+        System.out.println("2. Magazine");
+        System.out.println("3. DVD");
+        System.out.print("Choose item type: ");
+        int choice = sc.nextInt();
+
+        LibraryItem item;
+
+        if (choice == 1) {
+
+            item = new Book(id, title, days);
+
+        } else if (choice == 2) {
+
+            item = new Magazine(id, title, days);
+
+        } else if (choice == 3) {
+
+            item = new DVD(id, title, days);
+
+        } else {
+            System.out.println("Invalid item type.");
+            return;
         }
-        System.out.printf("%nTotal: PHP %.2f across %d items%n", totalFees, itemsWithFee);
+
+        System.out.println("\nRESULT:");
+        System.out.println("Item ID: " + item.getItemId());
+        System.out.println("Title: " + item.getTitle());
+        System.out.println("Days Overdue: " + item.getDaysOverdue());
+
+        System.out.printf("Late Fee: PHP %.2f%n",
+                item.calculateLateFee());
     }
 }
 
+// ==================================================
+// PROGRAM 9: ONLINE STORE CHECKOUT SYSTEM
+// ==================================================
 
-// ----------------------------------------------------------------------------
-// Program 9: Online Store Checkout System
-// ----------------------------------------------------------------------------
 abstract class Product {
+
     private String name;
     private double unitPrice;
     private int quantity;
 
+    public Product(String name, double price, int quantity) {
 
-    public Product(String name, double unitPrice, int quantity) {
-        if (unitPrice < 0) {
-            throw new IllegalArgumentException("Unit price cannot be negative.");
+        if (price < 0 || quantity < 1) {
+            throw new IllegalArgumentException(
+                    "Invalid price or quantity.");
         }
-        if (quantity < 1) {
-            throw new IllegalArgumentException("Quantity must be at least 1.");
-        }
+
         this.name = name;
-        this.unitPrice = unitPrice;
+        this.unitPrice = price;
         this.quantity = quantity;
     }
-
 
     public String getName() {
         return name;
     }
 
-
     public double getUnitPrice() {
         return unitPrice;
     }
-
 
     public int getQuantity() {
         return quantity;
     }
 
-
     public double getBaseSubtotal() {
         return unitPrice * quantity;
     }
 
-
     public abstract double calculateSubtotal();
 }
 
-
 class RegularProduct extends Product {
-    public RegularProduct(String name, double unitPrice, int quantity) {
-        super(name, unitPrice, quantity);
+
+    public RegularProduct(String name, double price, int quantity) {
+        super(name, price, quantity);
     }
 
-
-    @Override
     public double calculateSubtotal() {
         return getBaseSubtotal();
     }
 }
 
-
 class DiscountedProduct extends Product {
+
     private double discountPercent;
 
+    public DiscountedProduct(String name, double price,
+                             int quantity, double discount) {
+        super(name, price, quantity);
 
-    public DiscountedProduct(String name, double unitPrice, int quantity, double discountPercent) {
-        super(name, unitPrice, quantity);
-        if (discountPercent < 0 || discountPercent > 100) {
-            throw new IllegalArgumentException("Discount percent must be between 0 and 100.");
+        if (discount < 0 || discount > 100) {
+            throw new IllegalArgumentException(
+                    "Discount must be between 0 and 100.");
         }
-        this.discountPercent = discountPercent;
+
+        discountPercent = discount;
     }
 
-
-    public double getDiscountPercent() {
-        return discountPercent;
-    }
-
-
-    @Override
     public double calculateSubtotal() {
-        return getBaseSubtotal() * (1.0 - (discountPercent / 100.0));
+        return getBaseSubtotal() * (1 - discountPercent / 100);
     }
 }
-
 
 class BundleProduct extends Product {
-    public BundleProduct(String name, double unitPrice, int quantity) {
-        super(name, unitPrice, quantity);
+
+    public BundleProduct(String name, double price, int quantity) {
+        super(name, price, quantity);
     }
 
-
-    @Override
     public double calculateSubtotal() {
-        int qty = getQuantity();
-        int completeGroupsOfThree = qty / 3;
-        int remainingUnits = qty % 3;
-        int payableUnits = (completeGroupsOfThree * 2) + remainingUnits;
-        return payableUnits * getUnitPrice();
+
+        int groups = getQuantity() / 3;
+        int remaining = getQuantity() % 3;
+
+        int payable = (groups * 2) + remaining;
+
+        return payable * getUnitPrice();
     }
 }
-
 
 class CheckoutDemo {
+
     public static void main(String[] args) {
-        List<Product> cart = new ArrayList<>();
-        cart.add(new RegularProduct("Regular", 100.00, 2));
-        cart.add(new DiscountedProduct("Discounted", 200.00, 3, 10));
-        cart.add(new BundleProduct("Bundle", 50.00, 7));
 
+        Scanner sc = Week_15_Activity_2_OOP.sc;
 
-        double grandTotal = 0.0;
-        for (int i = 0; i < cart.size(); i++) {
-            Product p = cart.get(i);
-            double subtotal = p.calculateSubtotal();
-            grandTotal += subtotal;
+        System.out.println("\n--- ONLINE STORE CHECKOUT ---");
 
+        System.out.print("Enter product name: ");
+        String name = sc.next();
 
-            if (p instanceof DiscountedProduct dp) {
-                System.out.printf("%s (%d x PHP %.0f, %.0f%% off): PHP %.2f",
-                        p.getName(), p.getQuantity(), p.getUnitPrice(),
-                        dp.getDiscountPercent(), subtotal);
-            } else {
-                System.out.printf("%s (%d x PHP %.0f): PHP %.2f",
-                        p.getName(), p.getQuantity(), p.getUnitPrice(), subtotal);
-            }
+        System.out.print("Enter unit price: ");
+        double price = sc.nextDouble();
 
+        System.out.print("Enter quantity: ");
+        int quantity = sc.nextInt();
 
-            if (i < cart.size() - 1) {
-                System.out.print(" | ");
-            }
+        System.out.println("\n1. Regular Product");
+        System.out.println("2. Discounted Product");
+        System.out.println("3. Bundle Product (Buy 2, Get 1 Free)");
+        System.out.print("Choose product type: ");
+        int choice = sc.nextInt();
+
+        Product product;
+
+        if (choice == 1) {
+
+            product = new RegularProduct(name, price, quantity);
+
+        } else if (choice == 2) {
+
+            System.out.print("Enter discount percentage: ");
+            double discount = sc.nextDouble();
+
+            product = new DiscountedProduct(
+                    name, price, quantity, discount);
+
+        } else if (choice == 3) {
+
+            product = new BundleProduct(name, price, quantity);
+
+        } else {
+            System.out.println("Invalid product type.");
+            return;
         }
-        System.out.printf(" | Grand total: PHP %.2f%n", grandTotal);
+
+        System.out.println("\nRESULT:");
+        System.out.println("Product: " + product.getName());
+        System.out.println("Quantity: " + product.getQuantity());
+
+        System.out.printf("Unit Price: PHP %.2f%n",
+                product.getUnitPrice());
+
+        System.out.printf("Subtotal: PHP %.2f%n",
+                product.calculateSubtotal());
     }
 }
 
+// ==================================================
+// PROGRAM 10: CAMPUS UTILITY BILLING SYSTEM
+// ==================================================
 
-// ----------------------------------------------------------------------------
-// Program 10: Campus Utility Billing System
-// ----------------------------------------------------------------------------
 abstract class UtilityAccount {
+
     private String accountNumber;
     private String accountHolder;
 
-
-    public UtilityAccount(String accountNumber, String accountHolder) {
-        this.accountNumber = accountNumber;
-        this.accountHolder = accountHolder;
+    public UtilityAccount(String account, String holder) {
+        accountNumber = account;
+        accountHolder = holder;
     }
-
 
     public String getAccountNumber() {
         return accountNumber;
     }
 
-
     public String getAccountHolder() {
         return accountHolder;
     }
 
-
     public abstract double calculateBill();
 }
 
-
 class ElectricityAccount extends UtilityAccount {
+
     private double kwhUsed;
 
+    public ElectricityAccount(String account, String holder,
+                               double usage) {
+        super(account, holder);
 
-    public ElectricityAccount(String accountNumber, String accountHolder, double kwhUsed) {
-        super(accountNumber, accountHolder);
-        if (kwhUsed < 0) {
-            throw new IllegalArgumentException("Electricity usage cannot be negative.");
+        if (usage < 0) {
+            throw new IllegalArgumentException(
+                    "Usage cannot be negative.");
         }
-        this.kwhUsed = kwhUsed;
+
+        kwhUsed = usage;
     }
 
-
-    public double getKwhUsed() {
-        return kwhUsed;
-    }
-
-
-    @Override
     public double calculateBill() {
+
         if (kwhUsed <= 100) {
-            return kwhUsed * 10.0;
+            return kwhUsed * 10;
         }
-        return (100 * 10.0) + ((kwhUsed - 100) * 15.0);
+
+        return 1000 + ((kwhUsed - 100) * 15);
     }
 }
-
 
 class WaterAccount extends UtilityAccount {
+
     private double cubicMetersUsed;
 
+    public WaterAccount(String account, String holder,
+                        double usage) {
+        super(account, holder);
 
-    public WaterAccount(String accountNumber, String accountHolder, double cubicMetersUsed) {
-        super(accountNumber, accountHolder);
-        if (cubicMetersUsed < 0) {
-            throw new IllegalArgumentException("Water usage cannot be negative.");
+        if (usage < 0) {
+            throw new IllegalArgumentException(
+                    "Usage cannot be negative.");
         }
-        this.cubicMetersUsed = cubicMetersUsed;
+
+        cubicMetersUsed = usage;
     }
 
-
-    public double getCubicMetersUsed() {
-        return cubicMetersUsed;
-    }
-
-
-    @Override
     public double calculateBill() {
+
         if (cubicMetersUsed <= 10) {
-            return cubicMetersUsed * 20.0;
+            return cubicMetersUsed * 20;
         }
-        return (10 * 20.0) + ((cubicMetersUsed - 10) * 35.0);
+
+        return 200 + ((cubicMetersUsed - 10) * 35);
     }
 }
-
 
 class InternetAccount extends UtilityAccount {
+
     private double gbUsed;
 
+    public InternetAccount(String account, String holder,
+                           double usage) {
+        super(account, holder);
 
-    public InternetAccount(String accountNumber, String accountHolder, double gbUsed) {
-        super(accountNumber, accountHolder);
-        if (gbUsed < 0) {
-            throw new IllegalArgumentException("Internet usage cannot be negative.");
+        if (usage < 0) {
+            throw new IllegalArgumentException(
+                    "Usage cannot be negative.");
         }
-        this.gbUsed = gbUsed;
+
+        gbUsed = usage;
     }
 
-
-    public double getGbUsed() {
-        return gbUsed;
-    }
-
-
-    @Override
     public double calculateBill() {
-        double baseFee = 999.0;
+
         if (gbUsed <= 100) {
-            return baseFee;
+            return 999;
         }
-        return baseFee + ((gbUsed - 100) * 10.0);
+
+        return 999 + ((gbUsed - 100) * 10);
     }
 }
 
-
 class UtilityBillingDemo {
+
     public static void main(String[] args) {
-        UtilityAccount[] accounts = {
-            new ElectricityAccount("EL-01", "Main Campus", 120),
-            new WaterAccount("WA-01", "Main Campus", 15),
-            new InternetAccount("IN-01", "Main Campus", 120)
-        };
 
+        Scanner sc = Week_15_Activity_2_OOP.sc;
 
-        UtilityAccount highestAccount = accounts[0];
-        double highestBill = accounts[0].calculateBill();
+        System.out.println("\n--- CAMPUS UTILITY BILLING ---");
 
+        System.out.print("Enter account number: ");
+        String account = sc.next();
 
-        for (int i = 0; i < accounts.length; i++) {
-            UtilityAccount acc = accounts[i];
-            double bill = acc.calculateBill();
+        System.out.print("Enter account holder: ");
+        String holder = sc.next();
 
+        System.out.println("\n1. Electricity");
+        System.out.println("2. Water");
+        System.out.println("3. Internet");
+        System.out.print("Choose utility type: ");
+        int choice = sc.nextInt();
 
-            if (bill > highestBill) {
-                highestBill = bill;
-                highestAccount = acc;
-            }
+        UtilityAccount utility;
 
+        if (choice == 1) {
 
-            if (acc instanceof ElectricityAccount e) {
-                System.out.printf("Electricity (%.0f kWh): PHP %,.2f", e.getKwhUsed(), bill);
-            } else if (acc instanceof WaterAccount w) {
-                System.out.printf("Water (%.0f m³): PHP %,.2f", w.getCubicMetersUsed(), bill);
-            } else if (acc instanceof InternetAccount net) {
-                System.out.printf("Internet (%.0f GB): PHP %,.2f", net.getGbUsed(), bill);
-            }
+            System.out.print("Enter kWh used: ");
+            double usage = sc.nextDouble();
 
+            utility = new ElectricityAccount(
+                    account, holder, usage);
 
-            if (i < accounts.length - 1) {
-                System.out.print(" | ");
-            }
+        } else if (choice == 2) {
+
+            System.out.print("Enter cubic meters used: ");
+            double usage = sc.nextDouble();
+
+            utility = new WaterAccount(
+                    account, holder, usage);
+
+        } else if (choice == 3) {
+
+            System.out.print("Enter GB used: ");
+            double usage = sc.nextDouble();
+
+            utility = new InternetAccount(
+                    account, holder, usage);
+
+        } else {
+            System.out.println("Invalid utility type.");
+            return;
         }
 
+        System.out.println("\nRESULT:");
+        System.out.println("Account Number: "
+                + utility.getAccountNumber());
 
-        String highestType = highestAccount.getClass().getSimpleName().replace("Account", "");
-        System.out.printf(" | Highest bill: %s, PHP %,.2f%n", highestType, highestBill);
+        System.out.println("Account Holder: "
+                + utility.getAccountHolder());
+
+        System.out.printf("Total Bill: PHP %,.2f%n",
+                utility.calculateBill());
     }
 }
