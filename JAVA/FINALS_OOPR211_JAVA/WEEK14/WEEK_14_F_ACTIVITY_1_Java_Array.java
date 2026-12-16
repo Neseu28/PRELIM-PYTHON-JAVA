@@ -1,0 +1,870 @@
+import java.util.Scanner;
+
+public class WEEK_14_F_ACTIVITY_1_Java_Array {
+
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        while (true) {
+            System.out.println("\n        COMPREHENSIVE 1D & 2D ARRAY SUITE        ");
+            System.out.println(" 1. Program 1: Exam Score Statistics (1D)");
+            System.out.println(" 2. Program 2: Product Reorder Checker (1D)");
+            System.out.println(" 3. Program 3: Branch Sales Matrix (2D)");
+            System.out.println(" 4. Program 4: Classroom Seat Booking (2D)");
+            System.out.println(" 5. Program 5: Temperature Monitoring (2D)");
+            System.out.println(" 6. Program 6: Shopping Cart & Checkout (1D)");
+            System.out.println(" 7. Program 7: Warehouse Stock Transfers (1D & 2D)");
+            System.out.println(" 8. Program 8: Student Performance Analyzer (1D & 2D)");
+            System.out.println(" 9. Program 9: Consecutive Theater Reservations (2D)");
+            System.out.println("10. Program 10: Weekly Inventory & Lost Sales (1D & 2D)");
+            System.out.println("11. Exit System");
+
+            int choice = readInt(scanner, "Select an option (1-11): ", 1, 11);
+
+            if (choice == 11) {
+                System.out.println("Exiting system. Goodbye!");
+                break;
+            }
+
+            switch (choice) {
+                case 1:  runProgram1(scanner); break;
+                case 2:  runProgram2(scanner); break;
+                case 3:  runProgram3(scanner); break;
+                case 4:  runProgram4(scanner); break;
+                case 5:  runProgram5(scanner); break;
+                case 6:  runProgram6(scanner); break;
+                case 7:  runProgram7(scanner); break;
+                case 8:  runProgram8(scanner); break;
+                case 9:  runProgram9(scanner); break;
+                case 10: runProgram10(scanner); break;
+            }
+        }
+        scanner.close();
+    }
+
+    private static int readInt(Scanner scanner, String prompt, int min, int max) {
+        while (true) {
+            System.out.print(prompt);
+            String line = scanner.nextLine().trim();
+            try {
+                int val = Integer.parseInt(line);
+                if (val >= min && val <= max) {
+                    return val;
+                }
+            } catch (NumberFormatException ignored) {
+            }
+            System.out.println("Invalid input! Must be a whole number between " + min + " and " + max + ".");
+        }
+    }
+
+    private static String readString(Scanner scanner, String prompt) {
+        while (true) {
+            System.out.print(prompt);
+            String input = scanner.nextLine().trim();
+            if (!input.isEmpty()) {
+                return input;
+            }
+            System.out.println("Input cannot be empty. Please try again.");
+        }
+    }
+
+    // Program 1
+    public static void runProgram1(Scanner scanner) {
+        System.out.println("\n--- PROGRAM 1: EXAM SCORE STATISTICS ---");
+        int numStudents = readInt(scanner, "Enter number of students (1-100): ", 1, 100);
+        int[] scores = new int[numStudents];
+
+        for (int i = 0; i < numStudents; i++) {
+            scores[i] = readInt(scanner, "Enter score for Student " + (i + 1) + " (0-100): ", 0, 100);
+        }
+
+        int sum = 0, highest = scores[0], lowest = scores[0], passCount = 0, failCount = 0;
+
+        for (int score : scores) {
+            sum += score;
+            if (score > highest) highest = score;
+            if (score < lowest) lowest = score;
+            if (score >= 75) passCount++;
+            else failCount++;
+        }
+
+        double average = (double) sum / numStudents;
+
+        System.out.println("\n=== EXAM SCORE SUMMARY ===");
+        System.out.printf("Average Score: %.2f\n", average);
+        System.out.println("Highest Score: " + highest);
+        System.out.println("Lowest Score:  " + lowest);
+        System.out.println("Passing Count (>= 75): " + passCount);
+        System.out.println("Failing Count (< 75):  " + failCount);
+
+        System.out.print("Student(s) tied for highest score (" + highest + "): ");
+        boolean first = true;
+        for (int i = 0; i < numStudents; i++) {
+            if (scores[i] == highest) {
+                if (!first) System.out.print(", ");
+                System.out.print("Student " + (i + 1));
+                first = false;
+            }
+        }
+        System.out.println();
+    }
+
+    // Program 2
+    public static void runProgram2(Scanner scanner) {
+        System.out.println("\n--- PROGRAM 2: STORE STOCK REORDER REPORT ---");
+        int numProducts = readInt(scanner, "Enter number of products (1-50): ", 1, 50);
+
+        String[] names = new String[numProducts];
+        int[] stock = new int[numProducts];
+        int[] reorder = new int[numProducts];
+        int[] target = new int[numProducts];
+
+        for (int i = 0; i < numProducts; i++) {
+            System.out.println("\nProduct " + (i + 1) + ":");
+            names[i] = readString(scanner, "  Enter product name: ");
+            stock[i] = readInt(scanner, "  Enter current stock (0-10000): ", 0, 10000);
+            reorder[i] = readInt(scanner, "  Enter reorder level (0-10000): ", 0, 10000);
+            target[i] = readInt(scanner, "  Enter target level (" + reorder[i] + "-10000): ", reorder[i], 10000);
+        }
+
+        int totalStock = 0;
+        int totalSuggestedOrder = 0;
+        int flaggedCount = 0;
+
+        System.out.println("\n=== STORE STOCK REORDER REPORT ===");
+        System.out.printf("%-15s %-8s %-9s %-8s %-10s %-15s\n",
+                          "Product", "Stock", "Reorder", "Target", "Status", "Suggested Order");
+        System.out.println("---------------------------------------------------------------------");
+
+        for (int i = 0; i < numProducts; i++) {
+            totalStock += stock[i];
+
+            boolean needsReorder = stock[i] <= reorder[i];
+            int suggestedOrder = 0;
+            String status = "OK";
+
+            if (needsReorder) {
+                status = "REORDER";
+                suggestedOrder = Math.max(0, target[i] - stock[i]);
+                totalSuggestedOrder += suggestedOrder;
+                flaggedCount++;
+            }
+
+            System.out.printf("%-15s %-8d %-9d %-8d %-10s %-15d\n",
+                              names[i], stock[i], reorder[i], target[i], status, suggestedOrder);
+        }
+
+        System.out.println("---------------------------------------------------------------------");
+        System.out.println("Products Flagged for Reorder: " + flaggedCount);
+        System.out.println("Total Units in Stock:         " + totalStock);
+        System.out.println("Total Suggested Order Units:  " + totalSuggestedOrder);
+    }
+
+    // Program 3
+    public static void runProgram3(Scanner scanner) {
+        System.out.println("\n--- PROGRAM 3: BRANCH SALES MATRIX ---");
+        int numBranches = readInt(scanner, "Enter number of branches (1-20): ", 1, 20);
+        int numDays = readInt(scanner, "Enter number of days (1-31): ", 1, 31);
+
+        int[][] sales = new int[numBranches][numDays];
+
+        for (int r = 0; r < numBranches; r++) {
+            System.out.println("Enter sales for Branch " + (r + 1) + ":");
+            for (int c = 0; c < numDays; c++) {
+                sales[r][c] = readInt(scanner, "  Day " + (c + 1) + " (PHP 0-1000000): ", 0, 1000000);
+            }
+        }
+
+        int[] branchTotals = new int[numBranches];
+        int[] dayTotals = new int[numDays];
+        int grandTotal = 0;
+
+        for (int r = 0; r < numBranches; r++) {
+            for (int c = 0; c < numDays; c++) {
+                branchTotals[r] += sales[r][c];
+                dayTotals[c] += sales[r][c];
+                grandTotal += sales[r][c];
+            }
+        }
+
+        System.out.println("\n=== SALES MATRIX REPORT (PHP) ===");
+        System.out.printf("%-12s", "Branch");
+        for (int c = 0; c < numDays; c++) {
+            System.out.printf("%-10s", "Day " + (c + 1));
+        }
+        System.out.printf("%-14s\n", "Branch Total");
+
+        for (int r = 0; r < numBranches; r++) {
+            System.out.printf("%-12s", "Branch " + (r + 1));
+            for (int c = 0; c < numDays; c++) {
+                System.out.printf("%-10d", sales[r][c]);
+            }
+            System.out.printf("PHP %-10d\n", branchTotals[r]);
+        }
+
+        System.out.printf("%-12s", "Day Totals");
+        for (int c = 0; c < numDays; c++) {
+            System.out.printf("%-10d", dayTotals[c]);
+        }
+        System.out.printf("PHP %-10d\n", grandTotal);
+
+        int highestBranchTotal = branchTotals[0];
+        for (int r = 1; r < numBranches; r++) {
+            if (branchTotals[r] > highestBranchTotal) {
+                highestBranchTotal = branchTotals[r];
+            }
+        }
+
+        System.out.print("\nHighest Sales Branch Total (PHP " + highestBranchTotal + "): ");
+        boolean first = true;
+        for (int r = 0; r < numBranches; r++) {
+            if (branchTotals[r] == highestBranchTotal) {
+                if (!first) System.out.print(", ");
+                System.out.print("Branch " + (r + 1));
+                first = false;
+            }
+        }
+        System.out.println();
+    }
+
+    // Program 4
+    public static void runProgram4(Scanner scanner) {
+        System.out.println("\n--- PROGRAM 4: CLASSROOM SEAT BOOKING ---");
+        int rows = readInt(scanner, "Enter number of rows (1-20): ", 1, 20);
+        int cols = readInt(scanner, "Enter number of columns (1-20): ", 1, 20);
+
+        int[][] seats = new int[rows][cols];
+        int totalCapacity = rows * cols;
+        int totalAvailable = totalCapacity;
+
+        while (true) {
+            System.out.println("\n--- SEAT BOOKING MENU ---");
+            System.out.println("1. Display Matrix");
+            System.out.println("2. Book Seat");
+            System.out.println("3. Cancel Seat");
+            System.out.println("4. Return to Main Menu");
+            int opt = readInt(scanner, "Select option (1-4): ", 1, 4);
+
+            if (opt == 4) break;
+
+            if (opt == 1) {
+                displaySeats(seats);
+                System.out.println("Available Seats: " + totalAvailable + " / " + totalCapacity);
+            } else if (opt == 2) {
+                int r = readInt(scanner, "Enter Row (1-" + rows + "): ", 1, rows) - 1;
+                int c = readInt(scanner, "Enter Column (1-" + cols + "): ", 1, cols) - 1;
+
+                if (seats[r][c] == 1) {
+                    System.out.println("Error: Seat at Row " + (r + 1) + ", Col " + (c + 1) + " is ALREADY BOOKED.");
+                } else {
+                    seats[r][c] = 1;
+                    totalAvailable--;
+                    System.out.println("Successfully booked Row " + (r + 1) + ", Col " + (c + 1) + ".");
+                }
+                System.out.println("Available Seats Remaining: " + totalAvailable);
+            } else if (opt == 3) {
+                int r = readInt(scanner, "Enter Row (1-" + rows + "): ", 1, rows) - 1;
+                int c = readInt(scanner, "Enter Column (1-" + cols + "): ", 1, cols) - 1;
+
+                if (seats[r][c] == 0) {
+                    System.out.println("Error: Seat at Row " + (r + 1) + ", Col " + (c + 1) + " is ALREADY EMPTY.");
+                } else {
+                    seats[r][c] = 0;
+                    totalAvailable++;
+                    System.out.println("Successfully cancelled booking for Row " + (r + 1) + ", Col " + (c + 1) + ".");
+                }
+                System.out.println("Available Seats Remaining: " + totalAvailable);
+            }
+        }
+    }
+
+    private static void displaySeats(int[][] seats) {
+        int rows = seats.length;
+        int cols = seats[0].length;
+        System.out.print("\n       ");
+        for (int c = 0; c < cols; c++) {
+            System.out.printf("Col %-3d", (c + 1));
+        }
+        System.out.println();
+        for (int r = 0; r < rows; r++) {
+            System.out.printf("Row %-2d ", (r + 1));
+            for (int c = 0; c < cols; c++) {
+                System.out.print("[" + (seats[r][c] == 1 ? "X" : "O") + "]    ");
+            }
+            System.out.println();
+        }
+    }
+
+    // Program 5
+    public static void runProgram5(Scanner scanner) {
+        System.out.println("\n--- PROGRAM 5: TEMPERATURE MONITORING ---");
+        int numSensors = readInt(scanner, "Enter number of sensors (1-20): ", 1, 20);
+        int numPeriods = readInt(scanner, "Enter number of periods (1-24): ", 1, 24);
+
+        int[][] temps = new int[numSensors][numPeriods];
+
+        for (int s = 0; s < numSensors; s++) {
+            System.out.println("Enter temperatures for Sensor " + (s + 1) + ":");
+            for (int p = 0; p < numPeriods; p++) {
+                temps[s][p] = readInt(scanner, "  Period " + (p + 1) + " (-20 to 60 °C): ", -20, 60);
+            }
+        }
+
+        System.out.println("\n=== SENSOR AVERAGE TEMPERATURES ===");
+        int maxTemp = temps[0][0];
+
+        for (int s = 0; s < numSensors; s++) {
+            int sum = 0;
+            for (int p = 0; p < numPeriods; p++) {
+                sum += temps[s][p];
+                if (temps[s][p] > maxTemp) maxTemp = temps[s][p];
+            }
+            System.out.printf("Sensor %d Average: %.2f °C\n", (s + 1), (double) sum / numPeriods);
+        }
+
+        System.out.println("\n=== HIGH TEMPERATURE ALERTS (> 35°C) ===");
+        boolean alertFound = false;
+        for (int s = 0; s < numSensors; s++) {
+            for (int p = 0; p < numPeriods; p++) {
+                if (temps[s][p] > 35) {
+                    System.out.println("ALERT: Sensor " + (s + 1) + " at Period " + (p + 1) + " recorded " + temps[s][p] + " °C");
+                    alertFound = true;
+                }
+            }
+        }
+        if (!alertFound) System.out.println("None (No readings strictly exceeded 35°C).");
+
+        System.out.println("\n=== MAXIMUM TEMPERATURE RECORD ===");
+        System.out.println("Maximum Reading: " + maxTemp + " °C");
+        System.out.print("Recorded at: ");
+        boolean first = true;
+        for (int s = 0; s < numSensors; s++) {
+            for (int p = 0; p < numPeriods; p++) {
+                if (temps[s][p] == maxTemp) {
+                    if (!first) System.out.print(", ");
+                    System.out.print("[Sensor " + (s + 1) + ", Period " + (p + 1) + "]");
+                    first = false;
+                }
+            }
+        }
+        System.out.println();
+    }
+
+    // Program 6
+    public static void runProgram6(Scanner scanner) {
+        System.out.println("\n--- PROGRAM 6: SHOPPING CART AND CHECKOUT ---");
+        int numItems = readInt(scanner, "Enter number of store products to set up (1-50): ", 1, 50);
+
+        String[] names = new String[numItems];
+        int[] prices = new int[numItems];
+        int[] stock = new int[numItems];
+        int[] cart = new int[numItems];
+
+        for (int i = 0; i < numItems; i++) {
+            System.out.println("\nSetup Product " + (i + 1) + ":");
+            names[i] = readString(scanner, "  Product Name: ");
+            prices[i] = readInt(scanner, "  Unit Price (PHP 1-100000): ", 1, 100000);
+            stock[i] = readInt(scanner, "  Initial Stock (0-10000): ", 0, 10000);
+        }
+
+        while (true) {
+            System.out.println("\n--- STORE SHOPPING MENU ---");
+            System.out.println("1. Add Item to Cart");
+            System.out.println("2. Remove Item Quantity");
+            System.out.println("3. View Cart");
+            System.out.println("4. Checkout & Pay");
+            System.out.println("5. Cancel Cart");
+            System.out.println("6. Exit to Main Menu");
+            int opt = readInt(scanner, "Select option (1-6): ", 1, 6);
+
+            if (opt == 6) break;
+
+            if (opt == 1) {
+                displayStoreItems(names, prices, stock);
+                int choice = readInt(scanner, "Select product (1-" + numItems + "): ", 1, numItems) - 1;
+                int qty = readInt(scanner, "Enter quantity to add: ", 1, 10000);
+
+                if (cart[choice] + qty > stock[choice]) {
+                    System.out.println("Error: Cannot add " + qty + " units. Only " + (stock[choice] - cart[choice]) + " available for cart.");
+                } else {
+                    cart[choice] += qty;
+                    System.out.println("Added " + qty + " x " + names[choice] + " to cart.");
+                }
+            } else if (opt == 2) {
+                displayCartContents(names, prices, cart);
+                int choice = readInt(scanner, "Select product (1-" + numItems + "): ", 1, numItems) - 1;
+                if (cart[choice] == 0) {
+                    System.out.println("Error: " + names[choice] + " is not in cart.");
+                } else {
+                    int qty = readInt(scanner, "Enter quantity to remove: ", 1, cart[choice]);
+                    cart[choice] -= qty;
+                    System.out.println("Removed " + qty + " x " + names[choice] + " from cart.");
+                }
+            } else if (opt == 3) {
+                displayCartContents(names, prices, cart);
+            } else if (opt == 4) {
+                int subtotal = 0;
+                for (int i = 0; i < numItems; i++) {
+                    subtotal += cart[i] * prices[i];
+                }
+
+                if (subtotal == 0) {
+                    System.out.println("Error: Checkout rejected. Cart is empty!");
+                    continue;
+                }
+
+                int subtotalCentavos = subtotal * 100;
+                int discountCentavos = (subtotal >= 1000) ? (int) Math.round(subtotalCentavos * 0.10) : 0;
+                int finalCentavos = subtotalCentavos - discountCentavos;
+                double finalAmountPesos = finalCentavos / 100.0;
+
+                System.out.println("\n=== CHECKOUT RECEIPT ===");
+                displayCartContents(names, prices, cart);
+                System.out.println("Subtotal:  PHP " + subtotal + ".00");
+                System.out.printf("Discount:  PHP %.2f %s\n", (discountCentavos / 100.0), (subtotal >= 1000 ? "(10% Applied)" : "(No Discount)"));
+                System.out.printf("Total Due: PHP %.2f\n", finalAmountPesos);
+
+                int payment = readInt(scanner, "Enter cash payment (PHP whole amount): ", 0, 10000000);
+                if (payment * 100 < finalCentavos) {
+                    System.out.printf("Error: Insufficient payment! Required PHP %.2f. Cart and stock unchanged.\n", finalAmountPesos);
+                } else {
+                    double change = payment - finalAmountPesos;
+                    for (int i = 0; i < numItems; i++) {
+                        stock[i] -= cart[i];
+                        cart[i] = 0;
+                    }
+                    System.out.printf("Payment Successful! Change: PHP %.2f\nThank you for shopping!\n", change);
+                    break;
+                }
+            } else if (opt == 5) {
+                for (int i = 0; i < numItems; i++) cart[i] = 0;
+                System.out.println("Cart cancelled. All items cleared. Stock unchanged.");
+            }
+        }
+    }
+
+    private static void displayStoreItems(String[] names, int[] prices, int[] stock) {
+        System.out.println("\nAvailable Products:");
+        for (int i = 0; i < names.length; i++) {
+            System.out.printf("%d. %-15s | Price: PHP %-6d | Stock: %d\n", (i + 1), names[i], prices[i], stock[i]);
+        }
+    }
+
+    private static void displayCartContents(String[] names, int[] prices, int[] cart) {
+        System.out.println("\nCurrent Cart:");
+        int total = 0;
+        for (int i = 0; i < names.length; i++) {
+            if (cart[i] > 0) {
+                int itemTotal = cart[i] * prices[i];
+                total += itemTotal;
+                System.out.printf("%d. %-15s x %-3d = PHP %d\n", (i + 1), names[i], cart[i], itemTotal);
+            }
+        }
+        System.out.println("Subtotal: PHP " + total);
+    }
+
+    // Program 7
+    public static void runProgram7(Scanner scanner) {
+        System.out.println("\n--- PROGRAM 7: WAREHOUSE STOCK TRANSFERS ---");
+        int numWarehouses = readInt(scanner, "Enter number of warehouses (2-20): ", 2, 20);
+        int numProducts = readInt(scanner, "Enter number of products (1-20): ", 1, 20);
+        int maxLogEntries = readInt(scanner, "Enter max transfer log capacity (1-200): ", 1, 200);
+
+        int[][] stock = new int[numWarehouses][numProducts];
+        for (int w = 0; w < numWarehouses; w++) {
+            System.out.println("Enter initial stock for Warehouse " + (w + 1) + ":");
+            for (int p = 0; p < numProducts; p++) {
+                stock[w][p] = readInt(scanner, "  Product " + (p + 1) + " (0-1000): ", 0, 1000);
+            }
+        }
+
+        int[][] history = new int[maxLogEntries][4];
+        int historyCount = 0;
+
+        while (true) {
+            System.out.println("\n--- WAREHOUSE MANAGEMENT MENU ---");
+            System.out.println("1. Perform Stock Transfer");
+            System.out.println("2. Display Stock & Totals");
+            System.out.println("3. View Audit History Trail");
+            System.out.println("4. Exit to Main Menu");
+            int opt = readInt(scanner, "Select option (1-4): ", 1, 4);
+
+            if (opt == 4) break;
+
+            if (opt == 1) {
+                if (historyCount >= maxLogEntries) {
+                    System.out.println("Error: Transfer log history is full (" + maxLogEntries + "/" + maxLogEntries + "). Operation rejected.");
+                    continue;
+                }
+
+                int src = readInt(scanner, "Enter Source Warehouse (1-" + numWarehouses + "): ", 1, numWarehouses) - 1;
+                int dst = readInt(scanner, "Enter Destination Warehouse (1-" + numWarehouses + "): ", 1, numWarehouses) - 1;
+
+                if (src == dst) {
+                    System.out.println("Error: Source and Destination warehouses must be different! Transfer rejected.");
+                    continue;
+                }
+
+                int prod = readInt(scanner, "Enter Product Number (1-" + numProducts + "): ", 1, numProducts) - 1;
+                int qty = readInt(scanner, "Enter Quantity to Transfer: ", 1, 1000);
+
+                if (stock[src][prod] < qty) {
+                    System.out.println("Error: Insufficient stock at Warehouse " + (src + 1) + ". Available: " + stock[src][prod]);
+                } else if (stock[dst][prod] + qty > 1000) {
+                    System.out.println("Error: Destination Warehouse " + (dst + 1) + " exceeds capacity of 1000 units.");
+                } else {
+                    stock[src][prod] -= qty;
+                    stock[dst][prod] += qty;
+
+                    history[historyCount][0] = src + 1;
+                    history[historyCount][1] = dst + 1;
+                    history[historyCount][2] = prod + 1;
+                    history[historyCount][3] = qty;
+                    historyCount++;
+
+                    System.out.println("Transfer successful! " + qty + " units of Product " + (prod + 1) +
+                                       " moved from W" + (src + 1) + " to W" + (dst + 1) + ".");
+                }
+            } else if (opt == 2) {
+                displayWarehouseStock(stock);
+            } else if (opt == 3) {
+                System.out.println("\n=== TRANSFER AUDIT TRAIL ===");
+                if (historyCount == 0) {
+                    System.out.println("No transfers recorded yet.");
+                } else {
+                    System.out.printf("%-10s %-12s %-15s %-10s %-10s\n", "Log #", "Source W", "Destination W", "Product", "Quantity");
+                    for (int i = 0; i < historyCount; i++) {
+                        System.out.printf("%-10d W%-11d W%-14d Product %-3d %-10d\n",
+                            (i + 1), history[i][0], history[i][1], history[i][2], history[i][3]);
+                    }
+                }
+            }
+        }
+    }
+
+    private static void displayWarehouseStock(int[][] stock) {
+        int numWarehouses = stock.length;
+        int numProducts = stock[0].length;
+        System.out.println("\n=== WAREHOUSE STOCK MATRIX ===");
+        System.out.printf("%-15s ", "Warehouse");
+        for (int p = 0; p < numProducts; p++) {
+            System.out.printf("Prod %-5d ", (p + 1));
+        }
+        System.out.println();
+
+        int[] prodTotals = new int[numProducts];
+        for (int w = 0; w < numWarehouses; w++) {
+            System.out.printf("Warehouse %-5d ", (w + 1));
+            for (int p = 0; p < numProducts; p++) {
+                System.out.printf("%-10d ", stock[w][p]);
+                prodTotals[p] += stock[w][p];
+            }
+            System.out.println();
+        }
+        System.out.printf("%-15s ", "Product Totals");
+        for (int p = 0; p < numProducts; p++) {
+            System.out.printf("%-10d ", prodTotals[p]);
+        }
+        System.out.println();
+    }
+
+    // Program 8
+    public static void runProgram8(Scanner scanner) {
+        System.out.println("\n--- PROGRAM 8: STUDENT PERFORMANCE ANALYZER ---");
+        int n = readInt(scanner, "Enter number of students (2-50): ", 2, 50);
+        int numSubjects = readInt(scanner, "Enter number of subjects (1-15): ", 1, 15);
+
+        int[][] marks = new int[n][numSubjects];
+        double[] avg = new double[n];
+
+        for (int i = 0; i < n; i++) {
+            System.out.println("Enter " + numSubjects + " subject marks for Student " + (i + 1) + ":");
+            int sum = 0;
+            for (int s = 0; s < numSubjects; s++) {
+                marks[i][s] = readInt(scanner, "  Subject " + (s + 1) + " (0-100): ", 0, 100);
+                sum += marks[i][s];
+            }
+            avg[i] = (double) sum / numSubjects;
+        }
+
+        double[] subjAvg = new double[numSubjects];
+        for (int s = 0; s < numSubjects; s++) {
+            int sum = 0;
+            for (int i = 0; i < n; i++) sum += marks[i][s];
+            subjAvg[s] = sum / (double) n;
+        }
+
+        int[] order = new int[n];
+        for (int i = 0; i < n; i++) order[i] = i;
+
+        for (int i = 0; i < n - 1; i++) {
+            for (int j = 0; j < n - i - 1; j++) {
+                if (avg[order[j]] < avg[order[j + 1]]) {
+                    int temp = order[j];
+                    order[j] = order[j + 1];
+                    order[j + 1] = temp;
+                }
+            }
+        }
+
+        int[] rank = new int[n];
+        rank[order[0]] = 1;
+        for (int i = 1; i < n; i++) {
+            if (Math.abs(avg[order[i]] - avg[order[i - 1]]) < 0.001) {
+                rank[order[i]] = rank[order[i - 1]];
+            } else {
+                rank[order[i]] = i + 1;
+            }
+        }
+
+        System.out.println("\n=== STUDENT PERFORMANCE RESULTS ===");
+        System.out.printf("%-10s ", "Student");
+        for (int s = 0; s < numSubjects; s++) {
+            System.out.printf("Subj %-3d ", (s + 1));
+        }
+        System.out.printf("%-10s %-15s %-6s\n", "Average", "Qualification", "Rank");
+
+        for (int i = 0; i < n; i++) {
+            boolean passAllSubj = true;
+            for (int s = 0; s < numSubjects; s++) {
+                if (marks[i][s] < 60) passAllSubj = false;
+            }
+            boolean qualified = (avg[i] >= 75.0) && passAllSubj;
+            String status = qualified ? "QUALIFIED" : "NOT QUALIFIED";
+
+            System.out.printf("Student %-2d ", (i + 1));
+            for (int s = 0; s < numSubjects; s++) {
+                System.out.printf("%-8d ", marks[i][s]);
+            }
+            System.out.printf("%-10.2f %-15s %-6d\n", avg[i], status, rank[i]);
+        }
+
+        System.out.println("\n=== SUBJECT AVERAGES & LOWEST TIED ===");
+        double lowestSubjAvg = subjAvg[0];
+        for (int s = 0; s < numSubjects; s++) {
+            System.out.printf("Subject %d Average: %.2f\n", (s + 1), subjAvg[s]);
+            if (subjAvg[s] < lowestSubjAvg) lowestSubjAvg = subjAvg[s];
+        }
+
+        System.out.printf("Subject(s) tied for lowest average (%.2f) -> ", lowestSubjAvg);
+        boolean first = true;
+        for (int s = 0; s < numSubjects; s++) {
+            if (Math.abs(subjAvg[s] - lowestSubjAvg) < 0.001) {
+                if (!first) System.out.print(", ");
+                System.out.print("Subject " + (s + 1));
+                first = false;
+            }
+        }
+        System.out.println();
+    }
+
+    // Program 9
+    public static void runProgram9(Scanner scanner) {
+        System.out.println("\n--- PROGRAM 9: CONSECUTIVE THEATER RESERVATIONS ---");
+        int rows = readInt(scanner, "Enter number of theater rows (1-30): ", 1, 30);
+        int cols = readInt(scanner, "Enter number of seats per row (1-30): ", 1, 30);
+
+        int[][] seats = new int[rows][cols];
+        int currentBookingId = 1;
+
+        while (true) {
+            System.out.println("\n--- THEATER RESERVATION MENU ---");
+            System.out.println("1. Group Booking");
+            System.out.println("2. Cancel Booking by ID");
+            System.out.println("3. Display Seating Chart");
+            System.out.println("4. Exit to Main Menu");
+            int opt = readInt(scanner, "Select option (1-4): ", 1, 4);
+
+            if (opt == 4) break;
+
+            if (opt == 1) {
+                int size = readInt(scanner, "Enter group size (1-" + cols + "): ", 1, cols);
+                boolean booked = false;
+
+                for (int r = 0; r < rows; r++) {
+                    int consecutive = 0;
+                    int startCol = -1;
+                    for (int c = 0; c < cols; c++) {
+                        if (seats[r][c] == 0) {
+                            if (consecutive == 0) startCol = c;
+                            consecutive++;
+                            if (consecutive == size) {
+                                for (int k = startCol; k < startCol + size; k++) {
+                                    seats[r][k] = currentBookingId;
+                                }
+                                System.out.println("Successfully booked " + size + " seat(s) in Row " + (r + 1) +
+                                                   ", Cols " + (startCol + 1) + "-" + (startCol + size) +
+                                                   " with Booking ID #" + currentBookingId);
+                                currentBookingId++;
+                                booked = true;
+                                break;
+                            }
+                        } else {
+                            consecutive = 0;
+                        }
+                    }
+                    if (booked) break;
+                }
+
+                if (!booked) {
+                    System.out.println("Booking Failed: No contiguous block of " + size + " available seats found in any single row.");
+                }
+                displayAvailableSeatCount(seats);
+            } else if (opt == 2) {
+                int idToCancel = readInt(scanner, "Enter Booking ID to cancel: ", 1, 10000);
+                boolean found = false;
+
+                for (int r = 0; r < rows; r++) {
+                    for (int c = 0; c < cols; c++) {
+                        if (seats[r][c] == idToCancel) {
+                            seats[r][c] = 0;
+                            found = true;
+                        }
+                    }
+                }
+
+                if (found) {
+                    System.out.println("Successfully cancelled all seats associated with Booking ID #" + idToCancel);
+                } else {
+                    System.out.println("Error: Booking ID #" + idToCancel + " not found or already cancelled.");
+                }
+                displayAvailableSeatCount(seats);
+            } else if (opt == 3) {
+                displayTheaterGrid(seats);
+                displayAvailableSeatCount(seats);
+            }
+        }
+    }
+
+    private static void displayTheaterGrid(int[][] seats) {
+        int rows = seats.length;
+        int cols = seats[0].length;
+        System.out.println("\n=== THEATER SEATING GRID ===");
+        System.out.print("       ");
+        for (int c = 1; c <= cols; c++) System.out.printf("C%-3d ", c);
+        System.out.println();
+        for (int r = 0; r < rows; r++) {
+            System.out.printf("Row %-2d ", (r + 1));
+            for (int c = 0; c < cols; c++) {
+                if (seats[r][c] == 0) System.out.print("[ . ]");
+                else System.out.printf("[%2d]", seats[r][c]);
+            }
+            System.out.println();
+        }
+    }
+
+    private static void displayAvailableSeatCount(int[][] seats) {
+        int rows = seats.length;
+        int cols = seats[0].length;
+        int avail = 0;
+        for (int r = 0; r < rows; r++) {
+            for (int c = 0; c < cols; c++) {
+                if (seats[r][c] == 0) avail++;
+            }
+        }
+        System.out.println("Total Available Seats Remaining: " + avail + " / " + (rows * cols));
+    }
+
+    // Program 10
+    public static void runProgram10(Scanner scanner) {
+        System.out.println("\n--- PROGRAM 10: WEEKLY INVENTORY AND LOST SALES ---");
+        int numProducts = readInt(scanner, "Enter number of products (1-30): ", 1, 30);
+        int numDays = readInt(scanner, "Enter number of tracking days (1-31): ", 1, 31);
+
+        String[] pNames = new String[numProducts];
+        int[] openingStock = new int[numProducts];
+        int[] currentStock = new int[numProducts];
+        int[] reorder = new int[numProducts];
+        int[] price = new int[numProducts];
+
+        for (int p = 0; p < numProducts; p++) {
+            System.out.println("\nSetup Product " + (p + 1) + ":");
+            pNames[p] = readString(scanner, "  Product Name: ");
+            openingStock[p] = readInt(scanner, "  Opening Stock (0-10000): ", 0, 10000);
+            currentStock[p] = openingStock[p];
+            reorder[p] = readInt(scanner, "  Reorder Threshold (0-10000): ", 0, 10000);
+            price[p] = readInt(scanner, "  Unit Price (PHP 1-100000): ", 1, 100000);
+        }
+
+        int[][] received = new int[numProducts][numDays];
+        int[][] demand = new int[numProducts][numDays];
+        int[][] sold = new int[numProducts][numDays];
+        int[][] closing = new int[numProducts][numDays];
+        int[][] lostSales = new int[numProducts][numDays];
+
+        for (int day = 0; day < numDays; day++) {
+            System.out.println("\n--- DAY " + (day + 1) + " INPUTS ---");
+            for (int p = 0; p < numProducts; p++) {
+                System.out.println(pNames[p] + " (Current Stock: " + currentStock[p] + "):");
+                received[p][day] = readInt(scanner, "  Enter Delivery Received (0-10000): ", 0, 10000);
+                demand[p][day]   = readInt(scanner, "  Enter Customer Demand   (0-10000): ", 0, 10000);
+
+                int available = currentStock[p] + received[p][day];
+                sold[p][day] = Math.min(demand[p][day], available);
+                lostSales[p][day] = demand[p][day] - sold[p][day];
+                closing[p][day] = available - sold[p][day];
+                currentStock[p] = closing[p][day];
+            }
+        }
+
+        System.out.println("\n==================================================================================");
+        System.out.println("                          INVENTORY SUMMARY REPORT                                ");
+        System.out.println("==================================================================================");
+
+        int[] prodTotalSold = new int[numProducts];
+        int[] prodTotalLost = new int[numProducts];
+        int[] prodTotalRevenue = new int[numProducts];
+        int[] prodTotalDeliveries = new int[numProducts];
+
+        for (int p = 0; p < numProducts; p++) {
+            for (int d = 0; d < numDays; d++) {
+                prodTotalDeliveries[p] += received[p][d];
+                prodTotalSold[p] += sold[p][d];
+                prodTotalLost[p] += lostSales[p][d];
+            }
+            prodTotalRevenue[p] = prodTotalSold[p] * price[p];
+        }
+
+        System.out.printf("%-15s %-12s %-12s %-14s %-12s %-15s\n", "Product", "Total Sold", "Total Lost", "Total Revenue", "Final Stock", "Reorder Alert");
+        System.out.println("----------------------------------------------------------------------------------");
+        int lastDayIdx = numDays - 1;
+        for (int p = 0; p < numProducts; p++) {
+            String alert = (closing[p][lastDayIdx] <= reorder[p]) ? "LOW STOCK ALERT" : "OK";
+            System.out.printf("%-15s %-12d %-12d PHP %-10d %-12d %-15s\n",
+                pNames[p], prodTotalSold[p], prodTotalLost[p], prodTotalRevenue[p], closing[p][lastDayIdx], alert);
+        }
+
+        System.out.println("\n=== DAILY REVENUE BREAKDOWN ===");
+        int[] dailyRevenue = new int[numDays];
+        int highestDailyRevenue = 0;
+
+        for (int d = 0; d < numDays; d++) {
+            for (int p = 0; p < numProducts; p++) {
+                dailyRevenue[d] += sold[p][d] * price[p];
+            }
+            System.out.println("Day " + (d + 1) + " Total Revenue: PHP " + dailyRevenue[d]);
+            if (dailyRevenue[d] > highestDailyRevenue) {
+                highestDailyRevenue = dailyRevenue[d];
+            }
+        }
+
+        System.out.print("\nDay(s) tied for highest revenue (PHP " + highestDailyRevenue + "): ");
+        boolean first = true;
+        for (int d = 0; d < numDays; d++) {
+            if (dailyRevenue[d] == highestDailyRevenue) {
+                if (!first) System.out.print(", ");
+                System.out.print("Day " + (d + 1));
+                first = false;
+            }
+        }
+        System.out.println();
+
+        System.out.println("\n=== INVENTORY BALANCE AUDIT VERIFICATION ===");
+        System.out.println("Formula: Opening Stock + Total Deliveries - Total Sales == Final Closing Stock");
+        for (int p = 0; p < numProducts; p++) {
+            int calculatedClosing = openingStock[p] + prodTotalDeliveries[p] - prodTotalSold[p];
+            boolean verified = (calculatedClosing == closing[p][lastDayIdx]);
+            System.out.printf("%-15s: %d + %d - %d = %d (Actual Closing: %d) -> Verification: %s\n",
+                pNames[p], openingStock[p], prodTotalDeliveries[p], prodTotalSold[p], calculatedClosing, closing[p][lastDayIdx], (verified ? "PASSED" : "FAILED"));
+        }
+    }
+}
